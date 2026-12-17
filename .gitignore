@@ -8,3 +8,4 @@ __pycache__/
 # generated outputs
 *.csv
 *.png
+!docs/example_envelope.png
