@@ -15,6 +15,8 @@ def main():
                         help="Exchange reaction ID of the target product (e.g. EX_succ_e)")
     parser.add_argument("--top", type=int, default=10,
                         help="Number of top targets to show (default: 10)")
+    parser.add_argument("--output",
+                        help="Optional path to save the full ranked targets as CSV")
     args = parser.parse_args()
 
     model = load_model(args.model)
@@ -26,6 +28,10 @@ def main():
     targets = rank_targets(model, args.product)
     print(f"Top {args.top} overexpression targets for {args.product}:")
     print(targets.head(args.top).to_string(index=False))
+
+    if args.output:
+        targets.to_csv(args.output, index=False)
+        print(f"\nFull ranked targets ({len(targets)} reactions) saved to {args.output}")
 
 
 if __name__ == "__main__":
