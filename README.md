@@ -1,5 +1,7 @@
 # strain-design
 
+![tests](https://github.com/Obed-Amoah/strain-design/actions/workflows/ci.yml/badge.svg)
+
 A command-line tool for **in-silico microbial strain design**. Given a genome-scale metabolic model and a target product, it ranks gene-overexpression targets and visualizes the growth–production trade-off — turning a model into an actionable engineering shortlist with one command.
 
 Built by **Obed Jackson Amoah** — metabolic engineer (PhD), bridging wet-lab strain engineering and computational design.
