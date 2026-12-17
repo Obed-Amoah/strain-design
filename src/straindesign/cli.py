@@ -3,6 +3,7 @@ import argparse
 
 from .model_io import load_model, model_summary
 from .analysis import run_fba, rank_targets
+from .report import save_production_envelope
 
 
 def main():
@@ -17,6 +18,8 @@ def main():
                         help="Number of top targets to show (default: 10)")
     parser.add_argument("--output",
                         help="Optional path to save the full ranked targets as CSV")
+    parser.add_argument("--figure",
+                        help="Optional path to save a production-envelope PNG")
     args = parser.parse_args()
 
     model = load_model(args.model)
@@ -32,6 +35,10 @@ def main():
     if args.output:
         targets.to_csv(args.output, index=False)
         print(f"\nFull ranked targets ({len(targets)} reactions) saved to {args.output}")
+
+    if args.figure:
+        save_production_envelope(model, args.product, args.figure)
+        print(f"Production envelope saved to {args.figure}")
 
 
 if __name__ == "__main__":
